@@ -1,0 +1,166 @@
+
+/* THE FIX: Applies border-box to absolutely everything */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background-color: lightblue;
+    margin: 0;
+    padding: 0;
+}
+
+.screen-wrapper {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+.main-container {
+    border: 1px solid rgb(227, 227, 227);
+    height: 550px;
+    width: 550px;
+    background-color: #fff; 
+    display: flex;
+    flex-direction: column; 
+}
+
+nav {
+    background-color: #ffffff; /* Changing beige to white to match your image */
+    border-bottom: 1px solid #e4e4e7; /* Light grey separator line */
+    height: 90px;
+    width: 100%; 
+    padding: 20px; 
+    
+    display: flex;
+    align-items: center; /* Aligns input, select, and button perfectly in the middle vertically */
+    gap: 15px; /* Puts a clean, uniform space between your elements */
+}
+button{
+    border: 1px #D1D5DB solid;
+    border-radius: 5px;
+    background-color: white;
+    font-family: inter;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+
+
+/* 1. The Hover State: Subtle grey background shift and border focus */
+button:hover {
+    background-color: #f9fafb; /* Very soft light grey background */
+    border-color: #9ca3af;     /* Darker grey border so it stands out */
+}
+
+/* 2. The Active State: Smooth press-down animation when clicked */
+button:active {
+    transform: scale(0.97); /* Shrinks slightly on click for a realistic button feel */
+}
+
+
+/* estilo de el drowpdown*/
+
+#modes {
+    /* 1. Strip out the browser's default styling and arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    
+    /* 2. Sizing and spacing */
+    flex-grow: 1; /* This lets the dropdown expand nicely to take up available space */
+    height: 45px;
+    padding: 0 40px 0 15px; /* Generous right padding so text never overlaps our custom arrow */
+    
+    /* 3. Typography and borders */
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    cursor: pointer;
+
+    /* 4. The Magic Touch: Add the custom dropdown chevron arrow */
+    background-image: url("data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center; /* Places the arrow beautifully on the right side */
+    background-size: 18px;
+}
+
+/* 5. Add a clean subtle glow when the user clicks into it */
+#modes:focus {
+    outline: none;
+    border-color: #a1a1aa;
+}
+
+
+.columns {
+    display: flex;
+    flex-grow: 1; /* Fills the rest of the 550px container */
+}
+
+
+.colour-column {
+    flex-grow: 1; 
+    flex-basis: 0;   /* FORCE: All columns start at an exact base of 0 */
+    width: 0;        /* FORCE: Prevents content width from altering the flex distribution */
+    display: flex;
+    flex-direction: column; 
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth animation */
+    position: relative;
+}
+.colour-column:hover {
+    transform: scale(1.02); /* Subtle 2% zoom */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Soft shadow beneath it */
+    z-index: 10; /* Ensures the hovered column sits on top of its neighbors */
+}
+.colour-column:active {
+    transform: scale(0.99); /* Depresses slightly on mouse-down */
+}
+
+/* 1. This takes up all the available vertical space and holds the color */
+.color-bar {
+    flex-grow: 1; 
+    width: 100%;
+}
+
+/* 2. This creates the uniform white footer row across the bottom */
+.color-footer {
+    background-color: #ffffff;
+    height: 50px; /* Adjust this height to match your visual preference */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.color-footer span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #2b2b2b; /* A clean charcoal color for the text, matching your screenshot */
+}
+#colourValue{
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    /* 2. Set the actual size of the box */
+    width: 60px;
+    height: 45px;
+
+    /* 3. Add styling to match your screenshot */
+    border: 1px solid #cccccc;
+    border-radius: 4px
+}
